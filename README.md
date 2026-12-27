@@ -41,3 +41,7 @@ The page opens at http://127.0.0.1:8780. Press Ctrl+C in Terminal to stop it. It
 
 `core.py` names, crops and sizes · `video.py` reading and saving video · `mac.py` the Bin · `app.py` the local server · `static/` the page.
 Tests use generated videos and a pretend Bin: run `./check`.
+
+## Licence
+
+[MIT](LICENSE)
