@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="token" content="SESSION_TOKEN"><title>Footage reviewer</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/static/style.css">
+<header><strong>Footage reviewer</strong><button id="where" hidden></button><span class="grow"></span><span id="status" role="status"></span></header>
+<main id="pick">
+  <h1>Where is the footage?</h1>
+  <div class="row" id="places"><button id="choose" class="primary">Choose a folder…</button></div>
+  <form id="browse"><label for="path">Or paste a folder path</label><div class="row"><input id="path" spellcheck="false" autocomplete="off"><button>Open</button></div></form>
+  <p>Folders inside it are included. Nothing is copied or changed when you open one.</p>
+  <p id="pickerr" class="err" role="alert"></p>
+</main>
+<main id="review" hidden>
+  <aside>
+    <div class="row pad"><label>Show <select id="filter"><option value="all">All</option><option value="new">Not reviewed</option><option value="keep">Keep</option><option value="bin">For the Bin</option></select></label>
+      <label>Sort <select id="sort"><option value="old">Oldest first</option><option value="recent">Newest first</option><option value="big">Largest first</option></select></label></div>
+    <ol id="list"></ol>
+    <div id="jobs" class="pad" hidden></div>
+    <div class="pad" id="binbar"><p id="binsum"></p><button id="binbtn">Move to the Bin…</button><details id="binned" hidden><summary></summary><ul></ul></details></div>
+  </aside>
+  <section id="work" hidden>
+    <div class="row" id="top"><h1 id="name"></h1><span id="facts"></span><span class="grow"></span>
+      <button id="keep">Keep <kbd>K</kbd></button><button id="bin">Bin <kbd>X</kbd></button></div>
+    <div id="stage"><div id="pic"><video id="v" playsinline preload="auto"></video>
+      <div id="box" hidden><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i><i data-h="n"></i><i data-h="s"></i><i data-h="w"></i><i data-h="e"></i></div></div>
+      <p id="broken" hidden></p></div>
+    <div id="strip" aria-label="Timeline"><div id="stills"></div><div id="others"></div><div class="shade" id="sl"></div><div class="shade" id="sr"></div><div id="sel"><b data-e="start" title="Drag to move the start"></b><b data-e="end" title="Drag to move the end"></b></div><div id="head"></div></div>
+    <div class="row">
+      <button id="play">Play <kbd>space</kbd></button><button id="playclip">Play clip <kbd>P</kbd></button><button id="speed">1× <kbd>F</kbd></button><button id="mute">Mute <kbd>M</kbd></button><span id="clock"></span>
+      <span class="grow"></span><span id="zoominfo" class="dim"></span><button id="tocrop" hidden>Crop to this view</button><button id="unzoom" hidden>Reset zoom <kbd>0</kbd></button>
+      <button id="cropped" hidden>Cropped view <kbd>Z</kbd></button><button id="hq" hidden>Full quality <kbd>Q</kbd></button></div>
+    <div class="panel">
+      <div class="row" id="clips"></div>
+      <div class="row"><button id="setstart">Start here <kbd>I</kbd></button><button id="setend">End here <kbd>O</kbd></button><span id="trim"></span><button id="untrim">Reset trim</button><span class="grow"></span><button id="cropbtn">Crop <kbd>C</kbd></button></div>
+      <div id="cropbar" hidden><div class="row" id="shapes" role="group" aria-label="Crop shape"></div><p class="dim">Drag the box to move it, or a corner to resize it.</p></div>
+      <div class="row"><label>Size <select id="size"><option value="">1080p</option><option value="1">Full detail</option></select></label><span id="outinfo" class="dim"></span><span class="grow"></span>
+        <span id="savedinfo"></span><button id="finder" hidden>Show in Finder</button><button id="save" class="primary">Save clip <kbd>S</kbd></button></div>
+      <p id="note" class="warn" hidden></p>
+    </div>
+    <details><summary>Keyboard and mouse</summary><p><kbd>↑</kbd> <kbd>↓</kbd> previous, next video · <kbd>←</kbd> <kbd>→</kbd> 1 second, with shift 10 · <kbd>,</kbd> <kbd>.</kbd> one frame · <kbd>space</kbd> play or pause · <kbd>P</kbd> play the clip · <kbd>F</kbd> speed · <kbd>I</kbd> <kbd>O</kbd> start, end here · <kbd>N</kbd> new clip · <kbd>C</kbd> crop · <kbd>Z</kbd> cropped view · <kbd>S</kbd> save · <kbd>K</kbd> keep · <kbd>X</kbd> mark for the Bin · <kbd>Q</kbd> full quality · scroll or pinch on the picture to zoom, drag to move around, <kbd>0</kbd> to reset</p></details>
+  </section>
+  <section id="empty" hidden><p></p></section>
+</main>
+<dialog id="ask" aria-labelledby="asktitle"><h2 id="asktitle"></h2><div id="askbody"></div><div class="row" id="askrow"></div></dialog>
+<script src="/static/app.js"></script></html>

@@ -1,0 +1,6 @@
+[project]
+name = "footage-reviewer"
+version = "0.1.0"
+description = "Review, trim, crop and bin action cam footage on this Mac"
+requires-python = ">=3.13"
+dependencies = ["flask", "av", "numpy", "pillow"]

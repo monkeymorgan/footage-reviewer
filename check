@@ -1,0 +1,15 @@
+#!/bin/bash
+# Runs every test, a few groups at a time. Uses generated videos and a pretend Bin.
+cd "$(dirname "$0")" || exit 1
+T=$(.venv/bin/python - <<'P'
+import sys, unittest
+sys.path.insert(0, "tests")
+def names(s):
+    for t in s:
+        if isinstance(t, unittest.TestSuite): yield from names(t)
+        else: yield t.id()
+print("\n".join(names(unittest.defaultTestLoader.discover("tests"))))
+P
+) || exit 1
+export PYTHONPATH=tests
+echo "$T" | xargs -n 4 -P 6 .venv/bin/python -m unittest 2>&1
